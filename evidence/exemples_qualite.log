@@ -1,0 +1,37 @@
+
+=== Doublons sur les colonnes utiles : 47,266 lignes ===
+ id_mutation date_mutation nature_mutation  valeur_fonciere              nom_commune type_local  surface_reelle_bati    id_parcelle lot1_numero
+2024-1193218    2024-01-04           Vente        1042000.0 Paris 20e Arrondissement Dépendance                  NaN 75120000BM0133         147
+2024-1193218    2024-01-04           Vente        1042000.0 Paris 20e Arrondissement Dépendance                  NaN 75120000BM0133          39
+2024-1193218    2024-01-04           Vente        1042000.0 Paris 20e Arrondissement Dépendance                  NaN 75120000BM0133          40
+
+=== Mutations qui ne sont pas des ventes : 2,195 lignes ===
+ id_mutation date_mutation                    nature_mutation  valeur_fonciere              nom_commune type_local  surface_reelle_bati    id_parcelle lot1_numero
+2024-1193599    2024-01-23 Vente en l'état futur d'achèvement          10000.0 Paris 18e Arrondissement Dépendance                  NaN 75118000CN0061         211
+2024-1193609    2024-01-12 Vente en l'état futur d'achèvement        1650000.0 Paris 20e Arrondissement        NaN                  NaN 75120000CC0025          34
+2024-1193839    2024-01-23                            Echange           5000.0  Paris 9e Arrondissement Dépendance                  NaN 75109000BA0029          50
+
+=== Lignes sans type de logement (dépendance, terrain, local...) : 87,937 lignes ===
+ id_mutation date_mutation nature_mutation  valeur_fonciere              nom_commune type_local  surface_reelle_bati    id_parcelle lot1_numero
+2024-1193218    2024-01-04           Vente        1042000.0 Paris 20e Arrondissement Dépendance                  NaN 75120000BM0133         147
+2024-1193218    2024-01-04           Vente        1042000.0 Paris 20e Arrondissement Dépendance                  NaN 75120000BM0133          39
+2024-1193218    2024-01-04           Vente        1042000.0 Paris 20e Arrondissement Dépendance                  NaN 75120000BM0133          40
+
+=== Logement sans prix ou sans surface : 561 lignes ===
+ id_mutation date_mutation nature_mutation  valeur_fonciere             nom_commune  type_local  surface_reelle_bati    id_parcelle lot1_numero
+2024-1201219    2024-06-14           Vente         335000.0 Paris 4e Arrondissement Appartement                  NaN 75104000AT0019           2
+2024-1205648    2024-10-01           Vente              NaN Paris 4e Arrondissement Appartement                 23.0 75104000AF0033         NaN
+2024-1205648    2024-10-01           Vente              NaN Paris 4e Arrondissement Appartement                 29.0 75104000AF0033         NaN
+
+=== Ventes de plusieurs logements (prix total répété sur chaque ligne) : 9,259 lignes ===
+ id_mutation date_mutation nature_mutation  valeur_fonciere             nom_commune  type_local  surface_reelle_bati    id_parcelle lot1_numero
+2024-1193221    2024-01-08           Vente         778000.0 Paris 3e Arrondissement Appartement                 60.0 75103000AP0026         114
+2024-1193221    2024-01-08           Vente         778000.0 Paris 3e Arrondissement Appartement                 63.0 75103000AP0026         130
+2024-1193245    2024-01-08           Vente        1698700.0 Paris 8e Arrondissement Appartement                 63.0 75108000BX0018          24
+2024-1193245    2024-01-08           Vente        1698700.0 Paris 8e Arrondissement Appartement                 72.0 75108000BX0018          55
+
+=== Prix au m2 aberrant (< 500 ou > 20 000) : 2,525 lignes ===
+ id_mutation date_mutation nature_mutation  valeur_fonciere              nom_commune  type_local  surface_reelle_bati    id_parcelle lot1_numero  prix_m2
+2025-1313202    2025-12-17           Vente              1.0 Paris 14e Arrondissement Appartement                 90.0 75114000AL0002          17      0.0
+2024-1214593    2024-03-12           Vente              2.0  Paris 5e Arrondissement Appartement                 57.0 75105000AY0042          10      0.0
+2024-1214541    2024-03-13           Vente              1.0 Paris 12e Arrondissement Appartement                139.0 75112000EN0091         102      0.0
