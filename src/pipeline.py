@@ -90,6 +90,16 @@ agg_dep = (
 print("[résultat] prix médian au m2 par département et par année")
 print(agg_dep.to_string(index=False))
 
+# Évolution 2024 -> 2025 du prix médian des appartements, par commune / arrondissement
+appart = agg[agg["type_local"] == "Appartement"]
+evol = appart.pivot_table(index=["code_commune", "nom_commune"], columns="annee",
+                          values="prix_m2_median").dropna()
+if {2024, 2025} <= set(evol.columns):
+    evol["evolution_pct"] = (evol[2025] / evol[2024] - 1) * 100
+    evol = evol.sort_values("evolution_pct").round(1)
+    print("[résultat] évolution du prix médian au m2 des appartements 2024 -> 2025")
+    print(evol.to_string())
+
 # ---------- 4. Écriture sur S3 (Parquet) ----------
 with fs.open(f"{PROCESSED}/dvf_clean.parquet", "wb") as f:
     df.to_parquet(f, index=False)
