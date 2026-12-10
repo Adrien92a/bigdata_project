@@ -37,14 +37,14 @@ COLS = [
     "surface_reelle_bati", "nombre_pieces_principales", "longitude", "latitude",
 ]
 
-# ---------- 1. Lecture ----------
+# 1. Lecture
 t0 = time.time()
 df = spark.read.csv(RAW, header=True, inferSchema=True).select(*COLS)
 df = df.cache()
 n_raw = df.count()
 print(f"[lecture] {n_raw:,} lignes en {time.time() - t0:.1f}s")
 
-# ---------- 2. Nettoyage ----------
+# 2. Nettoyage 
 df = (
     df.dropDuplicates()
       .filter(F.col("nature_mutation") == "Vente")
@@ -62,7 +62,7 @@ df = (
       .withColumn("annee", F.year(F.to_date("date_mutation")))
 )
 
-# ---------- 3. Agrégation ----------
+# 3. Agrégation
 agg_dep = (
     df.groupBy("annee", "code_departement", "type_local")
       .agg(F.count("*").alias("nb_ventes"),
@@ -70,7 +70,7 @@ agg_dep = (
       .orderBy("annee", "code_departement", "type_local")
 )
 
-# ---------- 4. Écriture Parquet sur S3 ----------
+# 4. Écriture Parquet sur S3 
 df.write.mode("overwrite").parquet(f"{OUT}/dvf_clean")
 agg_dep.write.mode("overwrite").parquet(f"{OUT}/prix_m2_departement")
 n_final = spark.read.parquet(f"{OUT}/dvf_clean").count()
@@ -83,7 +83,7 @@ t_total = time.time() - t_start
 print(f"[spark] démarrage de la session : {t_session:.1f}s")
 print(f"[total] {t_total:.1f}s")
 
-# ---------- 5. Mesure : lecture CSV.gz vs Parquet ----------
+#  5. Mesure : lecture CSV.gz vs Parquet 
 # Mêmes données brutes, deux formats : on compare le temps d'une même requête.
 raw_csv = spark.read.csv(RAW, header=True, inferSchema=True)
 raw_csv.write.mode("overwrite").parquet(f"{OUT}/raw_parquet")
