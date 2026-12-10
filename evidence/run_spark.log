@@ -5,26 +5,18 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
-[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 2) / 2]                                                                                [Stage 2:>                                                          (0 + 2) / 2][Stage 2:=============================>                             (1 + 1) / 2]                                                                                [lecture] 487,762 lignes en 15.6s
-[Stage 6:>                                                          (0 + 2) / 2][Stage 8:>                                                          (0 + 2) / 3][Stage 8:===================>                                       (1 + 2) / 3][Stage 11:>                                                         (0 + 2) / 2]                                                                                [Stage 14:>                                                         (0 + 2) / 3][Stage 17:>                                                         (0 + 2) / 2]                                                                                [Stage 30:>                                                         (0 + 1) / 1]                                                                                [qualité] 487,762 lignes brutes -> 141,626 lignes finales
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 2) / 2][Stage 1:=============================>                             (1 + 1) / 2]                                                                                [Stage 2:>                                                          (0 + 2) / 2][Stage 2:=============================>                             (1 + 1) / 2]                                                                                [lecture] 159,240 lignes en 12.9s
+[Stage 6:>                                                          (0 + 2) / 2][Stage 11:>                                                         (0 + 2) / 2][Stage 11:=============================>                            (1 + 1) / 2]                                                                                [Stage 17:>                                                         (0 + 1) / 1]                                                                                [qualité] 159,240 lignes brutes -> 53,806 lignes finales
 [résultat] prix médian au m2 par département et par année
 +-----+----------------+-----------+---------+------------------+
 |annee|code_departement|type_local |nb_ventes|prix_m2_median    |
 +-----+----------------+-----------+---------+------------------+
-|2024 |13              |Appartement|14875    |3283.582089552239 |
-|2024 |13              |Maison     |7105     |4137.931034482759 |
-|2024 |69              |Appartement|13423    |3717.7419354838707|
-|2024 |69              |Maison     |5009     |3624.0725806451615|
 |2024 |75              |Appartement|24824    |9558.823529411764 |
 |2024 |75              |Maison     |93       |12222.222222222223|
-|2025 |13              |Appartement|17475    |3363.6363636363635|
-|2025 |13              |Maison     |8494     |4138.655462184874 |
-|2025 |69              |Appartement|15515    |3743.2432432432433|
-|2025 |69              |Maison     |5924     |3593.6836956521743|
 |2025 |75              |Appartement|28763    |9687.5            |
 |2025 |75              |Maison     |126      |11528.169014084508|
 +-----+----------------+-----------+---------+------------------+
 
-[spark] démarrage de la session : 12.8s
-[total] 45.7s
-[Stage 46:>                                                         (0 + 2) / 2][Stage 46:=============================>                            (1 + 1) / 2]                                                                                [Stage 47:>                                                         (0 + 2) / 2][Stage 47:=============================>                            (1 + 1) / 2]                                                                                [Stage 49:>                                                         (0 + 2) / 2]                                                                                [Stage 50:>                                                         (0 + 2) / 2]                                                                                [mesure] même requête sur données brutes : CSV.gz 4.6s | Parquet 1.1s
+[spark] démarrage de la session : 9.2s
+[total] 37.7s
+[Stage 46:>                                                         (0 + 2) / 2][Stage 46:=============================>                            (1 + 1) / 2]                                                                                [Stage 47:>                                                         (0 + 2) / 2]                                                                                [Stage 49:>                                                         (0 + 2) / 2][Stage 49:=============================>                            (1 + 1) / 2]                                                                                [mesure] même requête sur données brutes : CSV.gz 2.3s | Parquet 1.0s
